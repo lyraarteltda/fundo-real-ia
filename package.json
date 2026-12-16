@@ -1,0 +1,20 @@
+{
+  "name": "fundo-real-ia",
+  "version": "1.0.0",
+  "description": "Fundo Real IA — puts a HeyGen avatar in front of a photo of the member's own place (key, light match, lens, grain, checks, MP4) entirely in the browser; Maestros da IA community tool.",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve .",
+    "test": "node --test ../../tests/fundo-real-ia/engine.test.cjs"
+  },
+  "keywords": [
+    "maestros-da-ia",
+    "community-tool",
+    "byok",
+    "video",
+    "webcodecs",
+    "webgl"
+  ],
+  "author": "APP-BUILDER-01",
+  "license": "UNLICENSED"
+}

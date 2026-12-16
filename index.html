@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fundo Real IA — Maestros da IA</title>
+  <meta name="description" content="O seu avatar do HeyGen na frente do seu lugar de verdade, sem cara de IA: recorte, luz e cor casadas, borda limpa, fundo desfocado como numa câmera, grão e câmera na mão. Tudo no seu navegador; o vídeo não sai do seu computador.">
+  <meta name="theme-color" content="#e9e7e1">
+  <script src="gate-bootstrap.js"></script>
+  <link rel="preload" href="fonts/instrument-sans-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://gate.maestrosdaia.com">
+  <link rel="preload" href="https://gate.maestrosdaia.com/v1/membership-gate.js" as="script">
+  <link rel="modulepreload" href="vendor/mediabunny.min.mjs">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23fbfbf9'/%3E%3Crect x='5' y='5' width='22' height='17' fill='%231d1f22'/%3E%3Cpath d='M9 27h14M16 22v5' stroke='%23ff6a13' stroke-width='3.4' stroke-linecap='square'/%3E%3C/svg%3E">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.4 9.2a2.7 2.7 0 0 1 5.2.9c0 1.9-2.6 2.4-2.6 4.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11.3 11.7 20 3M16.5 6.5l2.5 2.5M14 9l2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5M10 8l-4 4 4 4M6 12h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 3 8.4 7 10 4-1.6 7-5.4 7-10V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1" fill="currentColor"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.5 8h3.2l1.8-2.5h7l1.8 2.5h3.2v11h-17z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13.3" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M3 15h18M8 4.5v15M16 4.5v15" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-tmark" viewBox="0 0 24 24"><path d="M4 6h16M12 6v14" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.4L19 10l-5.2 1.7L12 17l-1.8-5.3L5 10l5.2-1.6zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v19" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+  </svg>
+
+  <!-- PORTARIA: o membro entra pelo gate compartilhado (n8n) -->
+  <div id="gate-screen" class="screen active">
+    <div class="gate">
+      <div class="sheet gate-sheet">
+        <p class="kicker">Caderno de locação · Comunidade Maestros da IA</p>
+        <h1 class="gate-title">Fundo Real IA</h1>
+        <p class="subtitle">O seu avatar do HeyGen na frente do <strong>seu lugar de verdade</strong>, sem cara de IA: recorte limpo, a luz e a cor da foto no avatar, fundo desfocado como numa câmera, grão e câmera na mão. O vídeo não sai do seu computador.</p>
+        <p class="community-badge"><svg aria-hidden="true"><use href="#i-shield"/></svg>Exclusivo para membros da Comunidade Maestros da IA</p>
+
+        <form id="gate-form" class="gate-form" novalidate>
+          <p class="gate-checking-note" aria-live="polite">Conferindo o seu acesso…</p>
+          <div class="form-group">
+            <label for="gate-email">Seu e-mail cadastrado</label>
+            <input type="email" id="gate-email" placeholder="seu@email.com" autocomplete="email" inputmode="email">
+          </div>
+          <div class="form-group">
+            <label for="gate-phone">Seu WhatsApp (com DDD)</label>
+            <input type="tel" id="gate-phone" placeholder="11999999999" autocomplete="tel" inputmode="tel">
+          </div>
+          <p class="gate-or">Basta um dos dois.</p>
+          <button type="submit" id="gate-submit" class="btn-primary btn-wide">
+            <span class="btn-text">Verificar acesso</span>
+            <span class="btn-loading">Verificando…</span>
+          </button>
+          <p id="gate-error" class="error-message" role="alert"></p>
+        </form>
+
+        <p class="gate-footer">Ainda não é membro? <a href="https://comunidade.maestrosdaia.com" target="_blank" rel="noopener noreferrer">Conheça a Comunidade Maestros da IA</a></p>
+      </div>
+
+      <div class="gate-caderno" aria-hidden="true">
+        <figure class="polaroid polaroid-a">
+          <span class="fita fita-tl"></span><span class="fita fita-tr"></span>
+          <img src="img/locacao-sala.jpg" alt="" width="480" height="640" loading="eager" decoding="async">
+          <figcaption><span class="mao">sala · janela</span><span class="leitura">6.000 K</span></figcaption>
+          <span class="carimbo-hoje">hoje</span>
+        </figure>
+        <figure class="polaroid polaroid-b">
+          <span class="fita fita-tl"></span><span class="fita fita-tr"></span>
+          <img src="img/locacao-escritorio.jpg" alt="" width="480" height="640" loading="eager" decoding="async">
+          <figcaption><span class="mao">escritório</span><span class="leitura">6.150 K</span></figcaption>
+        </figure>
+        <p class="gate-nota"><svg aria-hidden="true"><use href="#i-tmark"/></svg>Fotografe o canto onde você grava. O avatar entra na foto com a luz dela.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAVE (BYOK): opcional — só o Olhar da IA usa IA -->
+  <div id="key-screen" class="screen">
+    <div class="keywrap">
+      <div class="sheet key-sheet">
+        <p class="kicker">Opcional · a sua chave</p>
+        <h2>A sua chave da OpenRouter (opcional)</h2>
+        <p class="subtitle">Sem chave, a ferramenta já recorta o avatar, casa a luz e a cor com a foto, monta, confere o que denuncia a montagem e grava o MP4. A chave serve só para o <strong>Olhar da IA</strong>: 3 quadros reduzidos da montagem e a foto do lugar reduzida vão para o modelo que você escolher, junto com os números medidos. O vídeo e o áudio nunca vão. A chave fica só neste navegador.</p>
+
+        <div id="key-inputs" class="key-inputs"></div>
+
+        <div class="form-group">
+          <label for="key-model-select">Modelo que olha a montagem</label>
+          <select id="key-model-select" class="select"></select>
+          <p class="hint">Todos da lista leem imagem. Dá para trocar depois. Há modelos grátis no fim da lista.</p>
+        </div>
+
+        <div class="key-actions">
+          <button id="key-continue" class="btn-primary" type="button" disabled>Entrar com a chave</button>
+          <button id="key-skip" class="btn-secondary" type="button">Seguir sem chave</button>
+        </div>
+
+        <details class="key-info">
+          <summary>Como consigo uma chave da OpenRouter?</summary>
+          <div class="key-info-content">
+            <p>Entre em <strong>openrouter.ai/keys</strong>, crie uma conta e clique em <em>Create Key</em>. Uma chave alcança Claude, GPT, Gemini, DeepSeek e os modelos grátis.</p>
+            <p>Um Olhar da IA custa menos de um centavo de dólar nos modelos baratos. Os modelos grátis têm limite de uso por minuto e o provedor pode guardar o que recebe, imagens incluídas.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- O CADERNO DE LOCAÇÃO -->
+  <div id="app-screen" class="screen">
+    <header class="app-header">
+      <div class="brand">
+        <svg class="brand-mark" aria-hidden="true"><use href="#i-tmark"/></svg>
+        <div>
+          <p class="brand-name">Fundo Real IA</p>
+          <p class="brand-sub">O seu avatar no seu lugar de verdade</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <button id="manage-keys-btn" class="btn-chip" type="button"><svg aria-hidden="true"><use href="#i-key"/></svg><span id="key-chip-label">Chave e modelo</span></button>
+        <a class="btn-icon" href="about.html" title="Sobre o Fundo Real IA" aria-label="Sobre o Fundo Real IA"><svg aria-hidden="true"><use href="#i-help"/></svg></a>
+        <button id="logout-btn" class="btn-icon" type="button" title="Sair" aria-label="Sair"><svg aria-hidden="true"><use href="#i-exit"/></svg></button>
+      </div>
+    </header>
+
+    <p id="sem-suporte" class="aviso-suporte" role="alert" hidden></p>
+
+    <main class="caderno">
+      <!-- 1. O avatar -->
+      <section id="passo-avatar" class="sheet passo" aria-labelledby="avatar-titulo">
+        <p class="kicker"><span class="num">1</span>O avatar</p>
+        <h2 id="avatar-titulo">O vídeo do avatar, sem o fundo</h2>
+        <div id="dz-avatar" class="dropzone" tabindex="0" role="button" aria-describedby="dz-avatar-dica">
+          <svg aria-hidden="true"><use href="#i-film"/></svg>
+          <p class="dz-titulo">Arraste o vídeo aqui ou <label for="avatar-input" class="link-inline">escolha no computador</label></p>
+          <p id="dz-avatar-dica" class="dz-dica">WebM com transparência ou MP4 num fundo de uma cor só (verde, azul…). Até 3 minutos. Vários de uma vez viram uma fila.</p>
+          <input id="avatar-input" class="sr-only" type="file" accept="video/mp4,video/quicktime,video/webm,video/x-matroska,.mp4,.mov,.m4v,.webm,.mkv" multiple>
+        </div>
+        <p id="avatar-erro" class="erro-linha" role="alert" hidden></p>
+        <div id="avatar-ficha" class="ficha" hidden></div>
+        <ol id="fila" class="fila" aria-label="Fila de vídeos" hidden></ol>
+        <details class="dica">
+          <summary>Como tirar o fundo no HeyGen</summary>
+          <ol class="dica-passos">
+            <li>No editor do HeyGen, clique no avatar e use o <strong>removedor de fundo</strong> (o <em>BG Remover</em>, grátis em todos os planos).</li>
+            <li>Escolha um fundo de <strong>cor sólida</strong> bem diferente da roupa e do cabelo: verde (<span class="mono">#00B140</span>) costuma ser o melhor.</li>
+            <li>Baixe em MP4. Quem gera pela API pode pedir <span class="mono">output_format: "webm"</span>: o vídeo já vem transparente.</li>
+          </ol>
+          <p>Não grave o avatar na frente de uma tela verde: o próprio HeyGen recomenda gravar num lugar normal e tirar o fundo depois. Se a gravação tinha pouco contraste com o fundo, pode sobrar um halo; aqui dá para limpar.</p>
+        </details>
+      </section>
+
+      <!-- 2. Os fundos -->
+      <section id="passo-fundos" class="sheet passo" aria-labelledby="fundos-titulo">
+        <p class="kicker"><span class="num">2</span>Os fundos</p>
+        <h2 id="fundos-titulo">Fotos do seu lugar</h2>
+        <div class="fundos-topo">
+          <div id="dz-fotos" class="dropzone dropzone-baixa" tabindex="0" role="button" aria-describedby="dz-fotos-dica">
+            <svg aria-hidden="true"><use href="#i-camera"/></svg>
+            <p class="dz-titulo">Arraste fotos aqui ou <label for="fotos-input" class="link-inline">escolha no computador</label></p>
+            <p id="dz-fotos-dica" class="dz-dica">JPEG, PNG ou WebP, tiradas do celular. Ficam guardadas só neste navegador.</p>
+            <input id="fotos-input" class="sr-only" type="file" accept="image/jpeg,image/png,image/webp,image/avif,.jpg,.jpeg,.png,.webp,.avif,.heic,.heif" multiple>
+          </div>
+          <div class="rodizio-caixa">
+            <label class="chave-liga" for="rodizio">
+              <input id="rodizio" type="checkbox" checked>
+              <span class="chave-trilho" aria-hidden="true"></span>
+              <span>Fundo do dia (rodízio)</span>
+            </label>
+            <p id="rodizio-nota" class="hint"></p>
+          </div>
+        </div>
+        <p id="fotos-erro" class="erro-linha" role="alert" hidden></p>
+        <p id="caderno-memoria" class="aviso-leve" hidden>Este navegador não deixa guardar as fotos (aba anônima?). Elas valem até você fechar a página.</p>
+        <ul id="caderno" class="caderno-fotos" aria-label="Fotos do caderno"></ul>
+        <p id="caderno-vazio" class="vazio">Nenhuma foto ainda. Três ou quatro cantos do lugar onde você grava já dão um rodízio de uma semana.</p>
+        <details class="dica">
+          <summary>Como fotografar o seu lugar</summary>
+          <ul class="dica-lista">
+            <li>Celular <strong>na mesma orientação do vídeo</strong> (em pé para Reels) e <strong>na altura do peito</strong>, como estaria a câmera.</li>
+            <li>O canto <strong>vazio</strong>, sem ninguém, com um pouco de profundidade (estante, janela, planta).</li>
+            <li>Use a foto <strong>original</strong> do celular: a do WhatsApp chega reduzida.</li>
+            <li>No iPhone, as fotos HEIC não abrem no navegador: Ajustes › Câmera › Formatos › «Mais compatível», ou exporte em JPEG.</li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- 3. A montagem -->
+      <section id="passo-montagem" class="sheet passo montagem" aria-labelledby="montagem-titulo">
+        <p class="kicker"><span class="num">3</span>A montagem</p>
+        <h2 id="montagem-titulo">O avatar no lugar</h2>
+        <p id="montagem-vazia" class="vazio">A montagem aparece aqui quando houver um vídeo no passo 1 e uma foto no passo 2.</p>
+
+        <div id="montagem-corpo" class="montagem-corpo" hidden>
+          <div class="monitor-col">
+            <div class="formatos" role="radiogroup" aria-label="Formato do vídeo final">
+              <button type="button" class="formato" role="radio" data-formato="reels" aria-checked="true">9:16 <span>Reels, TikTok, Shorts</span></button>
+              <button type="button" class="formato" role="radio" data-formato="feed" aria-checked="false">4:5 <span>Feed</span></button>
+              <button type="button" class="formato" role="radio" data-formato="youtube" aria-checked="false">16:9 <span>YouTube</span></button>
+            </div>
+            <div class="monitor" id="monitor">
+              <div class="monitor-tela" id="monitor-tela">
+                <canvas id="tela" width="1080" height="1920" aria-label="Prévia da montagem"></canvas>
+                <div id="zona-reels" class="zona-reels" hidden aria-hidden="true"><span class="zr-dir"></span><span class="zr-base"></span></div>
+                <div id="divisoria" class="divisoria" hidden><span class="dv-antes" aria-hidden="true">colagem crua</span><span class="dv-depois" aria-hidden="true">montagem</span><button type="button" id="divisoria-alca" class="divisoria-alca" aria-label="Mover a divisão: à esquerda a colagem crua, à direita a montagem">&#8596;</button></div>
+                <button type="button" id="marca" class="marca" aria-label="Posição do avatar: arraste ou use as setas" title="Arraste para mover o avatar (setas também funcionam)"><svg aria-hidden="true"><use href="#i-tmark"/></svg></button>
+                <p id="tela-ocupada" class="tela-ocupada" hidden>Gravando…</p>
+              </div>
+              <div class="monitor-rodape">
+                <span id="monitor-info" class="mono"></span>
+                <span id="fundo-atual" class="fundo-atual"></span>
+              </div>
+            </div>
+            <p class="marca-dica" id="marca-dica"><svg aria-hidden="true"><use href="#i-tmark"/></svg><span id="marca-dica-texto">Arraste a marca laranja para mover o avatar (ou selecione a marca e use as setas).</span></p>
+            <div class="transporte">
+              <button id="tocar" class="btn-secondary" type="button"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Tocar 3 s</span></button>
+              <input id="tempo" class="tempo" type="range" min="0" max="100" step="1" value="0" aria-label="Momento do vídeo">
+              <span id="tempo-rotulo" class="mono tempo-rotulo">0:00</span>
+            </div>
+            <div class="vista-opcoes">
+              <button id="comparar" class="btn-toggle" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-split"/></svg>Comparar com a colagem crua</button>
+              <button id="zona-btn" class="btn-toggle" type="button" aria-pressed="false">Mostrar a zona dos botões do Reels</button>
+            </div>
+            <div id="regua" class="regua" aria-label="Temperatura de cor">
+              <p class="regua-titulo">Cor da luz</p>
+              <div class="regua-barra"><span id="r-fundo" class="r-marca r-fundo"></span><span id="r-antes" class="r-marca r-antes"></span><span id="r-depois" class="r-marca r-depois"></span></div>
+              <div class="regua-escala mono" aria-hidden="true"><span>2.700</span><span>4.000</span><span>5.600</span><span>7.500 K</span></div>
+              <p id="regua-legenda" class="regua-legenda"></p>
+            </div>
+          </div>
+
+          <div class="ajustes-col">
+            <div class="conferencia" aria-live="polite">
+              <p id="veredito" class="veredito"></p>
+              <ul id="conferencia" class="itens"></ul>
+              <details id="bom-caixa" class="bom-caixa"><summary id="bom-titulo">O que já está bom</summary><ul id="bom" class="bom"></ul></details>
+            </div>
+
+            <form id="ajustes" class="ajustes" novalidate>
+              <fieldset class="grupo" id="g-recorte">
+                <legend>Recorte</legend>
+                <p id="recorte-nota" class="hint" hidden></p>
+                <div class="controle" data-c="tolerancia"></div>
+                <div class="controle" data-c="tirarCor"></div>
+                <div class="controle" data-c="limpar"></div>
+                <div class="controle" data-c="suavizar"></div>
+              </fieldset>
+              <fieldset class="grupo">
+                <legend>Luz</legend>
+                <div class="controle" data-c="casarCor"></div>
+                <div class="controle" data-c="casarBrilho"></div>
+                <div class="controle" data-c="luzBorda"></div>
+              </fieldset>
+              <fieldset class="grupo">
+                <legend>Lente e câmera</legend>
+                <div class="controle" data-c="desfoque"></div>
+                <div class="controle" data-c="grao"></div>
+                <div class="controle" data-c="camera"></div>
+              </fieldset>
+              <fieldset class="grupo">
+                <legend>Enquadramento</legend>
+                <p id="enquadra-nota" class="hint" hidden></p>
+                <div class="controle" data-c="tamanho"></div>
+                <div class="controle" data-c="zoomFundo"></div>
+                <div class="botoes-linha">
+                  <button id="centralizar" class="btn-secondary" type="button">Centralizar</button>
+                  <button id="na-base" class="btn-secondary" type="button">Encostar na base</button>
+                </div>
+              </fieldset>
+              <button id="padrao" class="link-btn" type="button">Voltar tudo ao padrão</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Exportar -->
+      <section id="passo-exportar" class="sheet passo" aria-labelledby="exportar-titulo">
+        <p class="kicker"><span class="num">4</span>Exportar</p>
+        <h2 id="exportar-titulo">O vídeo pronto</h2>
+        <p id="exportar-vazio" class="vazio">Monte o avatar no passo 3 para gravar.</p>
+        <div id="exportar-corpo" hidden>
+          <p class="hint">Grava o MP4 (H.264 com o áudio em AAC) no formato escolhido, quadro a quadro, aqui no navegador. Depois o arquivo pronto é aberto de novo e medido.</p>
+          <p id="exportar-plano" class="plano"></p>
+          <div class="botoes-linha">
+            <button id="gravar" class="btn-primary" type="button"><svg aria-hidden="true"><use href="#i-download"/></svg><span id="gravar-rotulo">Gravar o MP4</span></button>
+            <button id="parar" class="btn-secondary" type="button" hidden><svg aria-hidden="true"><use href="#i-stop"/></svg>Parar</button>
+            <button id="capa" class="btn-secondary" type="button"><svg aria-hidden="true"><use href="#i-camera"/></svg>Baixar a capa (PNG)</button>
+          </div>
+          <progress id="barra" max="100" value="0" hidden></progress>
+        </div>
+        <!-- fora do corpo: o que já foi gravado continua à mão mesmo sem vídeo na mesa -->
+        <p id="exportar-status" class="status" aria-live="polite"></p>
+        <ul id="prontos" class="prontos" aria-label="Vídeos gravados"></ul>
+        <ul id="falhas" class="falhas" aria-label="Vídeos que não gravaram"></ul>
+      </section>
+
+      <!-- Olhar da IA (opcional) -->
+      <section id="passo-olhar" class="sheet passo" aria-labelledby="olhar-titulo">
+        <p class="kicker"><svg aria-hidden="true"><use href="#i-spark"/></svg>Opcional</p>
+        <h2 id="olhar-titulo">O olhar da IA</h2>
+        <p class="hint">Uma segunda opinião sobre o que a medida não pega: direção da luz, perspectiva, escala, contato com o lugar. Vão 3 quadros reduzidos da montagem e a foto reduzida, com a sua chave da OpenRouter. O vídeo e o áudio não vão.</p>
+        <p class="modelo-linha">Modelo: <strong id="ia-modelo"></strong> <button id="ia-trocar" class="link-btn" type="button">trocar</button></p>
+        <p id="ia-aviso-gratis" class="aviso-leve" hidden>Modelo grátis: tem limite por minuto e o provedor pode guardar as imagens que recebe.</p>
+        <div class="botoes-linha">
+          <button id="ia-pedir" class="btn-primary" type="button" disabled><svg aria-hidden="true"><use href="#i-spark"/></svg>Pedir o olhar da IA</button>
+          <button id="ia-parar" class="btn-secondary" type="button" hidden>Parar</button>
+        </div>
+        <p id="ia-status" class="status" aria-live="polite"></p>
+        <div id="ia-quadros" class="ia-quadros"></div>
+        <div id="ia-resultado" class="ia-resultado" hidden></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Fundo Real IA · Maestros da IA · O vídeo e as fotos são abertos e montados só neste navegador.</p>
+      <p class="footer-links"><a href="privacy-policy.html">Privacidade</a><a href="data-deletion.html">Exclusão de dados</a><a href="about.html">Sobre</a><button id="wipe-btn" class="link-btn" type="button">Apagar meus dados deste navegador</button></p>
+    </footer>
+  </div>
+
+  <div id="key-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="key-modal-title" hidden>
+    <div class="modal-overlay"></div>
+    <div class="modal-box sheet">
+      <div class="modal-head">
+        <h3 id="key-modal-title">Chave e modelo</h3>
+        <button id="modal-close" class="btn-icon" type="button" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <div id="modal-key-inputs" class="key-inputs"></div>
+      <div class="form-group">
+        <label for="model-select-modal">Modelo que olha a montagem</label>
+        <select id="model-select-modal" class="select"></select>
+      </div>
+      <div class="modal-actions">
+        <button id="modal-save" class="btn-primary" type="button">Pronto</button>
+        <button id="modal-clear" class="btn-danger" type="button">Apagar a chave deste navegador</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="fundo-engine.js"></script>
+  <script src="fundo-gl.js"></script>
+  <script src="fundo-caderno.js"></script>
+  <script src="fundo-ia.js"></script>
+  <script src="config.js"></script>
+  <script src="kill-switch.js"></script>
+  <script src="rate-limiter.js"></script>
+  <script src="https://gate.maestrosdaia.com/v1/membership-gate.js"></script>
+  <script src="api-key-manager.js"></script>
+  <script src="feedback-widget.js"></script>
+  <script src="app.js"></script>
+  <script type="module" src="fundo-media.js"></script>
+</body>
+</html>
