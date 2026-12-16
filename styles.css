@@ -375,6 +375,7 @@ progress::-moz-progress-bar { background: var(--acao); }
 .ia-q.citado img { outline: 3px solid var(--acao); outline-offset: 2px; }
 .ia-resultado { margin: var(--s2) 0 0; padding: var(--s2); border: 1.5px solid var(--tinta); border-radius: var(--r); background: #fff; }
 .ia-resumo { font-size: 19px; }
+.ia-velho { margin: 0 0 var(--s2); padding: 10px 14px; border-left: 4px solid var(--fita); background: var(--folha-2); font-size: 18px; font-weight: 600; }
 .ia-pontos { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .ia-ponto { padding: 10px 12px; border-left: 6px solid var(--fio); background: var(--folha-2); }
 .ia-ponto.alta { border-color: var(--refazer); }

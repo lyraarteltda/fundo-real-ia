@@ -114,6 +114,7 @@
     if (r) r.style.setProperty('--p', ((v - f[0]) / (f[1] - f[0]) * 100) + '%');
     if (o) o.textContent = v + f[2];
     if (!pronto()) return;
+    olharVelho();
     pedeQuadro(DO_RECORTE[c] ? 'recorte' : 'monta');
     salvaPrefsDepois();
   }
@@ -680,6 +681,7 @@
       ctl.x = L ? E.limita(x, Math.min(L.xMin, L.xMax), Math.max(L.xMin, L.xMax)) : E.limita(x, 0.05, 0.95);
       ctl.base = L ? E.limita(y, Math.min(L.baseMin, L.baseMax), Math.max(L.baseMin, L.baseMax)) : E.limita(y, 0.35, 1.3);
       if (L && (y < L.baseMin - 0.04 || x < L.xMin - 0.04 || x > L.xMax + 0.04)) { avisa('#marca-dica'); avisa('#enquadra-nota'); }
+      olharVelho();
       pedeQuadro('monta');
     }
     m.addEventListener('pointerdown', function (e) { if (!pronto() || S.gravando) return; arrasta = true; m.setPointerCapture(e.pointerId); e.preventDefault(); });
@@ -698,7 +700,7 @@
         ctl.x = E.limita(nx, Math.min(L.xMin, L.xMax), Math.max(L.xMin, L.xMax));
         ctl.base = E.limita(nb, Math.min(L.baseMin, L.baseMax), Math.max(L.baseMin, L.baseMax));
       }
-      if (mexeu) { e.preventDefault(); pedeQuadro('monta'); salvaPrefsDepois(); }
+      if (mexeu) { e.preventDefault(); olharVelho(); pedeQuadro('monta'); salvaPrefsDepois(); }
     });
     var alca = $('#divisoria-alca'), puxa = false;
     alca.addEventListener('pointerdown', function (e) { puxa = true; alca.setPointerCapture(e.pointerId); e.preventDefault(); });
@@ -1025,12 +1027,18 @@
       f.appendChild(img); f.appendChild(el('figcaption', null, q.id + ' ' + q.tempo)); box.appendChild(f);
     });
   }
+  /** A leitura da IA foi feita na montagem de antes de um ajuste: fica como lista, marcada como antiga (COR-129). */
+  function olharVelho() {
+    if (!S.olhar || S.olhar.velho) return;
+    S.olhar.velho = true; renderOlhar();
+  }
   function renderOlhar() {
     var box = $('#ia-resultado'); box.textContent = '';
     if (!S.olhar) { box.hidden = true; $('#ia-quadros').textContent = ''; return; }
     var o = S.olhar.res, citados = [];
     o.pontos.forEach(function (p) { p.quadros.forEach(function (q) { if (citados.indexOf(q) < 0) citados.push(q); }); });
     renderQuadrosIA(citados);
+    if (S.olhar.velho) box.appendChild(el('p', 'ia-velho', 'Esta leitura é da montagem de antes dos seus últimos ajustes (os quadros acima). Use os pontos como lista e peça o olhar da IA de novo para conferir a montagem de agora.'));
     if (o.resumo) box.appendChild(el('p', 'ia-resumo', o.resumo));
     if (o.pontos.length) {
       var ul = el('ul', 'ia-pontos');
@@ -1135,13 +1143,13 @@
     $('#tempo').addEventListener('input', function () { if (!S.sessao) return; paraToque(); var t = Number(this.value) / 10; S.t = t; $('#tempo-rotulo').textContent = E.fmtTempo(t); this.style.setProperty('--p', (t / Math.max(0.1, S.sessao.ficha.duracao) * 100) + '%'); irParaDepois(t); });
     $('#comparar').addEventListener('click', alternaComparar);
     $('#zona-btn').addEventListener('click', function () { var liga = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', liga ? 'true' : 'false'); $('#zona-reels').hidden = !liga; });
-    $('#centralizar').addEventListener('click', function () { ctl.x = 0.5; pedeQuadro('monta'); salvaPrefs(); });
-    $('#na-base').addEventListener('click', function () { ctl.base = 1; pedeQuadro('monta'); salvaPrefs(); });
+    $('#centralizar').addEventListener('click', function () { ctl.x = 0.5; olharVelho(); pedeQuadro('monta'); salvaPrefs(); });
+    $('#na-base').addEventListener('click', function () { ctl.base = 1; olharVelho(); pedeQuadro('monta'); salvaPrefs(); });
     $('#padrao').addEventListener('click', function () {
       var manter = { formato: ctl.formato, rodizio: ctl.rodizio };
       ctl = Object.assign({}, E.PADRAO, manter);
       sincronizaControles(); salvaPrefs();
-      if (pronto()) pedeQuadro('recorte');
+      if (pronto()) { olharVelho(); pedeQuadro('recorte'); }
       toast('Ajustes de volta ao padrão.');
     });
     $('#ajustes').addEventListener('submit', function (e) { e.preventDefault(); });
