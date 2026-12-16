@@ -59,10 +59,11 @@
     var qs = (dados.quadros || []).filter(function (q) { return q && /^data:image\/jpeg;base64,/.test(q.src); }).slice(0, MAX_QUADROS);
     var temFoto = !!(dados.foto && /^data:image\/jpeg;base64,/.test(dados.foto));
     var sistema = 'Você é um diretor de fotografia brasileiro que confere montagens: um avatar de IA (HeyGen), recortado do fundo original, colocado na frente da FOTO de um lugar real. ' +
-      'O objetivo é que pareça filmado ali, sem cara de montagem. Você recebe QUADROS da montagem (Q1, Q2…, com o tempo de cada um)' + (temFoto ? ', a FOTO do lugar sozinha (F)' : '') + ' e os NÚMEROS que a ferramenta já mediu. ' +
+      'O objetivo é que pareça filmado ali, sem cara de montagem. Você recebe QUADROS da montagem (Q1, Q2…, com o tempo de cada um)' + (temFoto ? ', a FOTO do lugar sozinha (F), como o membro tirou: ANTES do desfoque, do grão e do zoom que a ferramenta aplica, então use a F só para ver a luz e o lugar, e julgue o foco e a textura do fundo nos quadros Q,' : '') + ' e os NÚMEROS que a ferramenta já mediu. ' +
       'Olhe o que só as imagens mostram: o contorno (cabelo serrilhado ou borrado, faixa clara ou escura em volta do corpo, cor do fundo antigo na borda), a direção da luz (o rosto iluminado de um lado e a janela ou luminária da foto do outro), a sombra e o contato (o corpo parece apoiado no lugar ou flutuando), a escala e a perspectiva (a altura da câmera da foto combina com a altura dos olhos do avatar? o tamanho do corpo combina com os móveis e portas?), o foco (o fundo nítido demais para um rosto tão perto) e a textura (avatar liso por cima de uma foto com ruído). ' +
       'Não repita o que os números já dizem e não invente números. Se não vir problema, diga que não viu: não force defeitos. Cada ponto TEM que citar os quadros em que aparece (Q1 a Q' + Math.max(1, qs.length) + (temFoto ? ' ou F' : '') + '). ' +
       'No conserto, use os controles da ferramenta pelo nome (' + CONTROLES + ') ou diga o que mudar na foto do lugar ou no HeyGen. ' +
+      'A ferramenta não desenha sombra: quando faltar sombra ou contato com o lugar, o conserto é posicionar (a marca laranja, «Tamanho do avatar») ou usar outra foto do lugar, com espaço livre atrás do avatar e sem parede ou móvel colado onde a sombra cairia; nunca «adicionar sombra». ' +
       'Escreva em português do Brasil, frases curtas, sem jargão. Responda APENAS com um objeto JSON, sem markdown.';
     var texto = 'FORMATO DO VÍDEO: ' + clip(dados.formato || 'não informado', 60) + '\n' +
       'NÚMEROS MEDIDOS PELA FERRAMENTA:\n' + JSON.stringify(dados.numeros || {}) + '\n\n' +
@@ -77,7 +78,7 @@
       conteudo.push({ type: 'image_url', image_url: { url: q.src } });
     });
     if (temFoto) {
-      conteudo.push({ type: 'text', text: 'F · a foto do lugar, sem o avatar' });
+      conteudo.push({ type: 'text', text: 'F · a foto do lugar sem o avatar, como foi tirada (antes do desfoque, do grão e do zoom da ferramenta)' });
       conteudo.push({ type: 'image_url', image_url: { url: dados.foto } });
     }
     return [{ role: 'system', content: sistema }, { role: 'user', content: conteudo }];
